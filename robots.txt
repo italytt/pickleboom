@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pickleboom.com.au/sitemap.xml
