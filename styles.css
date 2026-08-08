@@ -77,6 +77,38 @@ button, input, select, textarea { font: inherit; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { background: rgba(166, 84, 55, 0.18); color: var(--ink); }
 .nav-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 
+.nav-drop { position: relative; }
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.nav-drop-toggle::after { content: "▾"; font-size: 0.72em; }
+.nav-drop:hover .nav-drop-toggle, .nav-drop:focus-within .nav-drop-toggle, .nav-drop.open .nav-drop-toggle { background: rgba(166, 84, 55, 0.18); color: var(--ink); }
+.nav-drop-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  display: none;
+  min-width: 220px;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu, .nav-drop.open .nav-drop-menu { display: grid; }
+.site-nav .nav-drop-menu a { display: block; padding: 10px 12px; border-radius: 7px; }
+
 .promo-bar {
   display: flex;
   flex-wrap: wrap;
@@ -84,14 +116,14 @@ button, input, select, textarea { font: inherit; }
   justify-content: center;
   gap: 8px 18px;
   padding: 10px clamp(16px, 4vw, 54px);
-  background: var(--brick);
+  background: var(--night);
   color: var(--white);
   text-align: center;
 }
 .promo-bar p { margin: 0; font-size: 0.94rem; font-weight: 700; }
-.promo-bar strong { color: var(--lime); }
-.promo-bar .button.primary { min-height: 38px; padding: 6px 16px; font-size: 0.85rem; background: var(--lime); color: var(--ink); box-shadow: none; }
-.promo-bar .button.primary:hover { background: var(--white); }
+.promo-bar strong { color: var(--sand); }
+.promo-bar .button.primary { min-height: 38px; padding: 6px 16px; font-size: 0.85rem; background: var(--white); color: var(--night); box-shadow: none; }
+.promo-bar .button.primary:hover { background: var(--sand); color: var(--ink); }
 
 .hero {
   display: grid;
@@ -271,6 +303,10 @@ details p { margin: 0; padding: 0 20px 18px; }
   .site-nav { display: none; position: fixed; top: 69px; left: 0; right: 0; padding: 14px 16px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
   .site-nav.open { display: grid; }
   .nav-toggle { display: block; }
+  .nav-drop-toggle { width: 100%; justify-content: flex-start; }
+  .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu { display: none; }
+  .nav-drop.open .nav-drop-menu { display: grid; }
+  .nav-drop-menu { position: static; min-width: 0; padding: 0 0 4px 18px; background: transparent; border: 0; box-shadow: none; }
 }
 @media (max-width: 900px) {
   .hero, .enquiry-band, .contact-strip, .two-col { grid-template-columns: 1fr; min-height: auto; }
