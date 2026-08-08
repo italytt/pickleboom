@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/cp -f *.html 404.shtml .htaccess robots.txt sitemap.xml styles.css script.js send-enquiry.php submissions.php $DEPLOYPATH/
+    - /bin/cp -Rf assets $DEPLOYPATH/

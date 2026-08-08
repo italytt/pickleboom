@@ -1,10 +1,13 @@
 <?php
 declare(strict_types=1);
 
-$accessKey = "pb-2026-submissions-74F9";
+// The access key lives outside the webroot and outside version control:
+// create pickleboom-submissions/access-key.txt containing a long random key.
+$keyFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . "pickleboom-submissions" . DIRECTORY_SEPARATOR . "access-key.txt";
+$accessKey = is_file($keyFile) ? trim((string)file_get_contents($keyFile)) : "";
 $providedKey = (string)($_GET["key"] ?? "");
 
-if (!hash_equals($accessKey, $providedKey)) {
+if ($accessKey === "" || !hash_equals($accessKey, $providedKey)) {
     http_response_code(404);
     exit("Not found");
 }
