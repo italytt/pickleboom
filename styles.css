@@ -77,6 +77,22 @@ button, input, select, textarea { font: inherit; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { background: rgba(166, 84, 55, 0.18); color: var(--ink); }
 .nav-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 
+.promo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 10px clamp(16px, 4vw, 54px);
+  background: var(--brick);
+  color: var(--white);
+  text-align: center;
+}
+.promo-bar p { margin: 0; font-size: 0.94rem; font-weight: 700; }
+.promo-bar strong { color: var(--lime); }
+.promo-bar .button.primary { min-height: 38px; padding: 6px 16px; font-size: 0.85rem; background: var(--lime); color: var(--ink); box-shadow: none; }
+.promo-bar .button.primary:hover { background: var(--white); }
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(330px, 1.05fr);
