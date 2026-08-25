@@ -216,6 +216,36 @@ h3 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 900; }
   min-height: 190px;
   border-top: 3px solid rgba(140, 64, 46, 0.58);
 }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 980px; }
+.price-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 0; padding: 26px 24px; }
+.price-card p { color: var(--muted); }
+.price-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+}
+.price-row .price { font-size: 1.45rem; font-weight: 900; white-space: nowrap; }
+.price-row .price s { margin-right: 6px; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+.price-card .button { margin-top: 20px; }
+.pricing-fineprint { max-width: 780px; margin: 22px 0 0; color: var(--muted); font-size: 0.92rem; }
+
 .service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .service-item { display: grid; gap: 8px; min-height: 154px; padding: 20px; }
 .service-item span { font-size: 1.25rem; font-weight: 900; }
@@ -280,6 +310,7 @@ details p { margin: 0; padding: 0 20px 18px; }
   .mood-card.large { grid-row: auto; }
 }
 @media (max-width: 620px) {
+  .pricing-grid { grid-template-columns: 1fr; }
   h1 { font-size: 2.9rem; }
   .hero-stats, .card-grid, .service-list { grid-template-columns: 1fr; }
   .hero-media, .hero-media img { min-height: 340px; }
